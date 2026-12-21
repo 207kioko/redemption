@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Apology for Gracie ❤️</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Georgia, serif;
+      background: #f9d9df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92), transparent 26%),
+        radial-gradient(circle at 82% 82%, rgba(255, 74, 154, 0.34), transparent 38%),
+        linear-gradient(135deg, #fff7f6 0%, #f5b7ca 52%, #dcb9ef 100%);
+      color: #8b0000;
+    }
+
+    main {
+      position: relative;
+      width: min(650px, 100vw);
+      min-height: 620px;
+      padding: 35px 40px 60px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.94), transparent 34%),
+        linear-gradient(145deg, rgba(255, 248, 247, 0.96), rgba(255, 198, 213, 0.94) 55%, rgba(239, 200, 239, 0.92));
+      box-shadow:
+        0 24px 70px rgba(128, 42, 75, 0.18),
+        inset 0 1px rgba(255, 255, 255, 0.9);
+    }
+
+    main::before,
+    main::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    main::before {
+      width: 260px;
+      height: 260px;
+      top: -150px;
+      right: -90px;
+      background: radial-gradient(circle, rgba(255, 75, 156, 0.5), transparent 68%);
+    }
+
+    main::after {
+      width: 220px;
+      height: 220px;
+      bottom: -150px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(167, 72, 207, 0.38), transparent 70%);
+    }
+
+    main > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .characters {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    #message,
+    #poem {
+      min-height: 48px;
+      margin: 0;
+      text-align: center;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    #message {
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    #poem {
+      min-height: 44px;
+      margin-top: 15px;
+      color: purple;
+      font-family: "Times New Roman", serif;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    #heartCanvas {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    #choices {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 20px;
+      display: none;
+      justify-content: center;
+      gap: 50px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 4px;
+      padding: 8px 15px;
+      font: bold 13px Helvetica, Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    #forgive {
+      background: lightgreen;
+      color: darkgreen;
+    }
+
+    #forgive:hover {
+      background: palegreen;
+    }
+
+    #time {
+      background: lightcoral;
+      color: white;
+      transition:
+        left 180ms ease,
+        top 180ms ease,
+        background 120ms ease;
+    }
+
+    #time.evading {
+      position: fixed;
+      z-index: 5;
+      margin: 0;
+    }
+
+    #time:hover {
+      background: salmon;
+    }
+
+    @media (max-width: 650px) {
+      main {
+        min-height: 100vh;
+        padding: 35px 24px 80px;
+        border-radius: 0;
+      }
+
+      #choices {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="characters" viewBox="0 0 650 620" aria-hidden="true">
+      <defs>
+        <linearGradient id="dressOne" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff91b7"/>
+          <stop offset="1" stop-color="#ce67ad"/>
+        </linearGradient>
+        <linearGradient id="dressTwo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b892dc"/>
+          <stop offset="1" stop-color="#7d68c7"/>
+        </linearGradient>
+        <linearGradient id="hairOne" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7d3d53"/>
+          <stop offset="1" stop-color="#3f1d35"/>
+        </linearGradient>
+        <linearGradient id="hairTwo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5b2f68"/>
+          <stop offset="1" stop-color="#34214f"/>
+        </linearGradient>
+      </defs>
+
+      <g transform="translate(34 332)">
+        <ellipse cx="91" cy="238" rx="74" ry="16" fill="#b85a87" opacity=".16"/>
+        <path d="M40 118 C20 147 21 201 45 229 L72 230 C61 198 60 157 75 119 Z" fill="url(#hairOne)"/>
+        <path d="M108 119 C132 146 131 201 108 229 L81 230 C93 196 94 156 78 118 Z" fill="url(#hairOne)"/>
+        <circle cx="74" cy="97" r="45" fill="#f3b69f"/>
+        <path d="M31 94 C30 48 53 24 82 31 C105 36 118 58 114 89 C100 76 90 62 84 45 C68 68 52 82 31 94 Z" fill="url(#hairOne)"/>
+        <path d="M31 89 C21 109 28 142 42 158 C36 133 39 111 49 96 Z" fill="url(#hairOne)"/>
+        <circle cx="61" cy="97" r="3" fill="#4b2938"/>
+        <circle cx="88" cy="97" r="3" fill="#4b2938"/>
+        <path d="M64 113 Q75 120 86 112" fill="none" stroke="#ba5d73" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M43 141 Q75 161 105 141 L129 231 Q74 259 18 231 Z" fill="url(#dressOne)"/>
+        <path d="M43 141 Q72 173 105 141" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/>
+        <path d="M43 151 Q18 169 8 202" fill="none" stroke="#f3b69f" stroke-width="15" stroke-linecap="round"/>
+        <path d="M105 151 Q130 169 139 202" fill="none" stroke="#f3b69f" stroke-width="15" stroke-linecap="round"/>
+        <path d="M19 193 Q34 180 50 168" fill="none" stroke="#f3b69f" stroke-width="12" stroke-linecap="round"/>
+        <path d="M129 193 Q114 180 98 168" fill="none" stroke="#f3b69f" stroke-width="12" stroke-linecap="round"/>
+        <path d="M31 208 Q19 221 21 237" fill="none" stroke="#f3b69f" stroke-width="13" stroke-linecap="round"/>
+        <path d="M116 208 Q128 221 126 237" fill="none" stroke="#f3b69f" stroke-width="13" stroke-linecap="round"/>
+        <path d="M18 231 Q74 246 129 231" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+      </g>
+
+      <g transform="translate(472 343)">
+        <ellipse cx="75" cy="229" rx="65" ry="15" fill="#7d55ad" opacity=".14"/>
+        <path d="M27 112 C10 146 14 197 35 220 L60 222 C51 188 52 149 64 111 Z" fill="url(#hairTwo)"/>
+        <path d="M91 112 C112 143 108 196 89 220 L64 222 C74 187 72 149 61 111 Z" fill="url(#hairTwo)"/>
+        <circle cx="63" cy="91" r="42" fill="#e7ad91"/>
+        <path d="M22 91 C23 50 43 27 70 31 C96 35 107 58 103 89 C90 75 78 59 73 42 C56 64 41 80 22 91 Z" fill="url(#hairTwo)"/>
+        <path d="M22 88 C13 108 18 137 32 153 C27 128 30 108 40 92 Z" fill="url(#hairTwo)"/>
+        <circle cx="51" cy="92" r="3" fill="#472c43"/>
+        <circle cx="76" cy="92" r="3" fill="#472c43"/>
+        <path d="M53 107 Q64 114 75 106" fill="none" stroke="#b45f70" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M34 133 Q63 153 92 133 L113 220 Q63 246 12 220 Z" fill="url(#dressTwo)"/>
+        <path d="M34 133 Q62 164 92 133" fill="none" stroke="#fff" stroke-width="4" opacity=".52"/>
+        <path d="M34 143 Q12 161 4 190" fill="none" stroke="#e7ad91" stroke-width="14" stroke-linecap="round"/>
+        <path d="M92 143 Q114 160 121 190" fill="none" stroke="#e7ad91" stroke-width="14" stroke-linecap="round"/>
+        <path d="M4 180 Q18 170 33 158" fill="none" stroke="#e7ad91" stroke-width="11" stroke-linecap="round"/>
+        <path d="M121 180 Q106 169 91 158" fill="none" stroke="#e7ad91" stroke-width="11" stroke-linecap="round"/>
+        <path d="M12 220 Q63 235 113 220" fill="none" stroke="#fff" stroke-width="3" opacity=".48"/>
+      </g>
+    </svg>
+
+    <p id="message" aria-live="polite"></p>
+    <p id="poem" aria-live="polite"></p>
+    <div id="heartCanvas" aria-hidden="true"></div>
+    <div id="choices">
+      <button id="forgive" type="button">I forgive you ❤️</button>
+      <button id="time" type="button">I need more time 💗</button>
+    </div>
+  </main>
+
+  <script>
+    const message = document.querySelector("#message");
+    const poem = document.querySelector("#poem");
+    const heartCanvas = document.querySelector("#heartCanvas");
+    const choices = document.querySelector("#choices");
+    const card = document.querySelector("main");
+    const forgiveButton = document.querySelector("#forgive");
+    const timeButton = document.querySelector("#time");
+
+    const messages = [
+      ["Hey Gracie... 🌸\n\nThere's something I've been wanting to tell you.", message, 4500],
+      ["I know things haven't been the same since that time you needed my help...", message, 4500],
+      ["And I know I disappointed you when you were counting on me. 💔", message, 4500],
+      ["I've thought about it countless times, and honestly, I wish I had handled things differently.", message, 5000],
+      ["I am not here to make excuses or pretend that nothing happened. I simply want you to know that I am genuinely sorry.", message, 6000],
+      ["I've been trying to reach out because having things left this way between us doesn't sit right with me.", message, 5500],
+      ["\nIf I could turn back the clock, I would show up differently when you needed me. Unfortunately, I can't change what happened, but I can sincerely apologise for it.", message, 6500],
+      ["\nSome things are worth apologising for, even when finding the right words isn't easy.", poem, 5500],
+      ["\nA mistake was made,\nA moment went wrong,\nBut a genuine apology\nCan still be strong.\n\nI cannot undo yesterday,\nOr change what came to be,\nBut I hope there's room for forgiveness,\nAnd a fresh start for you and me. ❤️", poem, 7500],
+      ["Gracie, this is honestly my last attempt to reach out and make things right before the year ends.", message, 6000],
+      ["I don't expect you to forget what happened overnight, and I don't want you to feel obligated to forgive me.", message, 5500],
+      ["I just hope we don't carry this disappointment and misunderstanding into another year.", message, 5000],
+      ["So, Gracie... 🥺❤️", message, 3500],
+      ["Can we end this year on a clean slate? ❤️", message, 3000]
+    ];
+
+    function typeMessage(element, text, callback, delay = 45) {
+      element.textContent = "";
+      let index = 0;
+
+      function addCharacter() {
+        if (index <= text.length) {
+          element.textContent = text.slice(0, index);
+          index += 1;
+          window.setTimeout(addCharacter, delay);
+        } else if (callback) {
+          callback();
+        }
+      }
+
+      addCharacter();
+    }
+
+    function floatingHearts() {
+      const colors = ["red", "deep pink", "hot pink", "purple", "magenta"];
+      const symbols = ["❤️", "💕", "💗", "💖"];
+      const hearts = [];
+
+      for (let i = 0; i < 25; i += 1) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = `${30 + Math.random() * 560}px`;
+        heart.style.top = `${100 + Math.random() * 120}px`;
+        heart.style.fontSize = `${14 + Math.random() * 11}px`;
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heartCanvas.append(heart);
+        hearts.push({ element: heart, y: parseFloat(heart.style.top) });
+      }
+
+      let step = 0;
+      function animate() {
+        if (step >= 60) return;
+
+        for (const heart of hearts) {
+          heart.y -= 2;
+          if (heart.y < 0) {
+            heart.y = 220;
+            heart.element.style.left = `${30 + Math.random() * 560}px`;
+          }
+          heart.element.style.transform = `translateY(${heart.y - parseFloat(heart.element.style.top)}px)`;
+        }
+
+        step += 1;
+        window.setTimeout(animate, 60);
+      }
+
+      animate();
+    }
+
+    function showForgiven() {
+      choices.style.display = "none";
+      poem.textContent = "";
+      message.style.color = "green";
+      typeMessage(
+        message,
+        "Thank you, Gracie. ❤️🥹\n\nYou have no idea how much this means to me.\nI promise to learn from this and do better.\n\nHere's to a fresh start and a beautiful new year. ❤️",
+        floatingHearts
+      );
+    }
+
+    function showNeedTime() {
+      choices.style.display = "none";
+      poem.textContent = "";
+      message.style.color = "darkslategray";
+      typeMessage(
+        message,
+        "I understand, Gracie. ❤️\n\nI know forgiveness cannot be rushed or demanded.\nTake all the time you need.\n\nI genuinely wish you nothing but happiness, and I hope someday we can make things right."
+      );
+    }
+
+    function evadeTimeButton() {
+      const buttonRect = timeButton.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+
+      if (!timeButton.classList.contains("evading")) {
+        timeButton.classList.add("evading");
+        timeButton.style.left = `${buttonRect.left}px`;
+        timeButton.style.top = `${buttonRect.top}px`;
+      }
+
+      const minX = cardRect.left + 20;
+      const maxX = cardRect.right - buttonRect.width - 20;
+      const minY = cardRect.top + 110;
+      const maxY = cardRect.bottom - buttonRect.height - 20;
+
+      let destinationX = buttonRect.left;
+      let destinationY = buttonRect.top;
+      let longestDistance = -1;
+
+      for (let attempt = 0; attempt < 8; attempt += 1) {
+        const candidateX = minX + Math.random() * Math.max(0, maxX - minX);
+        const candidateY = minY + Math.random() * Math.max(0, maxY - minY);
+        const distance = Math.hypot(
+          candidateX - buttonRect.left,
+          candidateY - buttonRect.top
+        );
+
+        if (distance > longestDistance) {
+          longestDistance = distance;
+          destinationX = candidateX;
+          destinationY = candidateY;
+        }
+      }
+
+      window.requestAnimationFrame(() => {
+        timeButton.style.left = `${destinationX}px`;
+        timeButton.style.top = `${destinationY}px`;
+      });
+    }
+
+    function playStory(index = 0) {
+      if (index >= messages.length) {
+        choices.style.display = "flex";
+        return;
+      }
+
+      const [text, element, pause] = messages[index];
+      typeMessage(element, text, () => {
+        window.setTimeout(() => playStory(index + 1), pause);
+      });
+    }
+
+    forgiveButton.addEventListener("click", showForgiven);
+    timeButton.addEventListener("click", showNeedTime);
+    timeButton.addEventListener("pointerenter", evadeTimeButton);
+    window.setTimeout(playStory, 1000);
+  </script>
+</body>
+</html>

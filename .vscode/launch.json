@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "pwa-chrome",
+            "request": "launch",
+            "name": "Open HTML in Chrome",
+            "url": "file://${workspaceFolder}/index.html",
+            "runtimeExecutable": "/usr/bin/google-chrome",
+            "port": 9222,
+            "runtimeArgs": [
+                "--remote-debugging-port=9222",
+                "--remote-allow-origins=*",
+                "--no-first-run",
+                "--no-default-browser-check"
+            ],
+            "userDataDir": true,
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}
