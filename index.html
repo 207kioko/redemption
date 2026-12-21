@@ -131,6 +131,23 @@
       gap: 50px;
     }
 
+    #responseStatus {
+      position: absolute;
+      left: 50%;
+      bottom: 74px;
+      z-index: 6;
+      display: none;
+      max-width: calc(100% - 48px);
+      transform: translateX(-50%);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.82);
+      color: #6f3753;
+      font: 13px Helvetica, Arial, sans-serif;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(128, 42, 75, 0.12);
+    }
+
     button {
       border: 0;
       border-radius: 4px;
@@ -246,6 +263,7 @@
     <p id="message" aria-live="polite"></p>
     <p id="poem" aria-live="polite"></p>
     <div id="heartCanvas" aria-hidden="true"></div>
+    <p id="responseStatus" aria-live="polite"></p>
     <div id="choices">
       <button id="forgive" type="button">I forgive you ❤️</button>
       <button id="time" type="button">I need more time 💗</button>
@@ -257,6 +275,7 @@
     const poem = document.querySelector("#poem");
     const heartCanvas = document.querySelector("#heartCanvas");
     const choices = document.querySelector("#choices");
+    const responseStatus = document.querySelector("#responseStatus");
     const card = document.querySelector("main");
     const forgiveButton = document.querySelector("#forgive");
     const timeButton = document.querySelector("#time");
@@ -341,6 +360,7 @@
         "Thank you, Gracie. ❤️🥹\n\nYou have no idea how much this means to me.\nI promise to learn from this and do better.\n\nHere's to a fresh start and a beautiful new year. ❤️",
         floatingHearts
       );
+      sendResponse("I forgive you");
     }
 
     function showNeedTime() {
@@ -351,6 +371,41 @@
         message,
         "I understand, Gracie. ❤️\n\nI know forgiveness cannot be rushed or demanded.\nTake all the time you need.\n\nI genuinely wish you nothing but happiness, and I hope someday we can make things right."
       );
+      sendResponse("I need more time");
+    }
+
+    async function sendResponse(answer) {
+      responseStatus.style.display = "block";
+      responseStatus.textContent = "Sending your answer...";
+
+      try {
+        const response = await fetch(
+          "https://formsubmit.co/ajax/dkioko822@gmail.com",
+          {
+            method: "POST",
+            headers: {
+              "Accept": "application/json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              answer,
+              subject: `Redemption page response: ${answer}`,
+              _template: "table",
+              _captcha: "false"
+            })
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Response service returned ${response.status}`);
+        }
+
+        responseStatus.textContent = "Your answer has been sent.";
+      } catch (error) {
+        console.error("Could not send response:", error);
+        responseStatus.textContent =
+          "Your answer could not be sent. Please try again.";
+      }
     }
 
     function evadeTimeButton() {
